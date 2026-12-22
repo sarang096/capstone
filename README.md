@@ -112,13 +112,14 @@ Sentinel-1 SAR flood extent + terrain + rainfall (Google Earth Engine)
   → audit_labels.py             label-noise audit
 ```
 
-The Earth Engine export and road-sampling steps are not included in this repo.
+The Google Earth Engine SAR flood-mask and FwDET depth scripts are in [`earth_engine/`](earth_engine/). The road-sampling step (OSM roads → per-point CSVs) is not included in this repo.
 
 ## Repository layout
 
 | File | What it does |
 |---|---|
 | `cyclone_graphs.ipynb` | Original graph-construction notebook |
+| `earth_engine/SAR_FwDET_*.js`, `earth_engine/chennai_sar_fwdet_depth_v4.js` | Earth Engine scripts: Sentinel-1 flood masks and approximate FwDET depths per city |
 | `flood_models/build_graphs_v5.py` | Per-event CSVs → segment-level graphs (`graphs_v5/`) |
 | `flood_models/build_flood_units.py` | Groups segments into contiguous flood units (constrained regionalisation over the road graph) |
 | `flood_models/build_graphs_units.py` | Flood units → unit-level graphs (`graphs_units_v1/`) |
